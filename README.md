@@ -113,15 +113,16 @@ separate, parallel output; the feed's `browserAudio: false` describes that Cast 
 
 ## Christmas mode
 
-Press **C**, then turn on **Look → Christmas mode**, or open [the Christmas
-display](https://easyscalemedia.github.io/ESM-Screen/?mode=christmas). This URL
-rotates all 50 seasonal photos in playlist order every three minutes and
-renders the orange Christmas badge as a single overlay at 82% opacity. Use
-the same URL on each TV to keep their photos in sync.
+On by default from 28 Nov 2026 to 6 Jan 2027 (Amsterdam days). It cycles all 50 seasonal
+photos every three minutes and hangs the daily ornament from the top edge, as on the Scale OS
+hero: one of seven designs per Amsterdam day (`assets/christmas/ornaments/NN.webp`, same files
+and rotation as Scale OS, starting 28 Nov), changing at 00:00 without a reload. If an ornament
+fails to load, the static orange badge is shown instead. Use the same URL on each TV to keep
+their photos in sync.
 
-Turn the switch off to return to the classic display. The original URL keeps
-following the wall controller, and both modes use the same schedule, clock,
-weather and music controls.
+Open `?mode=classic` (or turn off **Look → Christmas mode** with **C**) for the classic display that
+follows the wall controller; `?mode=christmas` forces Christmas outside the season. Both modes use the
+same schedule, clock, weather and music controls.
 
 ## Google Home status (not yet deliverable)
 

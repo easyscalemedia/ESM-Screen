@@ -12,7 +12,9 @@
   const { STYLES, PALETTES, STATIONS, ROTATIONS, CATEGORIES } = ESM;
   const QS = new URLSearchParams(location.search);
   const PREVIEW = QS.has("preview");
-  const CHRISTMAS = QS.get("mode") === "christmas";
+  // Christmas is the default look during the season; ?mode=classic opts out, ?mode=christmas forces it any time.
+  const MODE = QS.get("mode");
+  const CHRISTMAS = MODE === "christmas" || (MODE !== "classic" && ESM.inChristmasSeason(Date.now()));
 
   /* ---------- Defaults / state ---------- */
   const DEFAULTS = {
@@ -242,7 +244,7 @@
     $("tgChristmas").onchange = (e) => {
       const url = new URL(location.href);
       if (e.target.checked) url.searchParams.set("mode", "christmas");
-      else url.searchParams.delete("mode");
+      else url.searchParams.set("mode", "classic");
       location.assign(url.href);
     };
     $("tgLogo").onchange    = (e) => { state.logo = e.target.checked; commit(); };
@@ -699,10 +701,21 @@
     if (christmasActive) {
       const badge = $("christmasBadge");
       badge.onload = () => {
-        badge.hidden = false;
+        badge.hidden = !$("ornament").hidden;
         $("disc").querySelector(".disc__tube").hidden = true;
       };
+      // Today's ornament hangs from the top edge (as on the Scale OS hero); the static badge is the fallback.
+      const ornament = $("ornament");
+      const showOrnament = () => {
+        const src = ESM.ornamentUrl(ESM.ornamentForDay(ESM.amsterdamDay(Date.now()), ESM.ORNAMENT_COUNT));
+        if (ornament.getAttribute("src") === src) return;
+        const next = new Image();
+        next.onload = () => { ornament.src = src; ornament.hidden = false; badge.hidden = true; };
+        next.src = src;
+      };
       badge.src = "assets/christmas/esm-christmas-badge.webp";
+      showOrnament();
+      setInterval(showOrnament, 20000);                  // a new design at 00:00 Amsterdam without a reload
       $("bgHint").textContent = "Christmas mode cycles through the seasonal photos every three minutes on this screen.";
     } else {
       list = await loadSlides("assets/backgrounds.json");
