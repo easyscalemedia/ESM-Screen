@@ -252,7 +252,23 @@
   }
   const motionStill = () => "scale(" + MOTION_BASE_SCALE.toFixed(3) + ")";
 
+  // Christmas season and the daily ornament (same rule as Scale OS's hero: one design per Amsterdam day, in file order,
+  // none repeating until all have hung). To add a design, drop NN.webp in assets/christmas/ornaments/ and raise COUNT.
+  const ORNAMENT_FIRST_DAY = "2026-11-28", ORNAMENT_COUNT = 7;
+  const SEASON = { from: "2026-11-28", to: "2027-01-06" };       // Christmas is the default look between these Amsterdam days
+  function amsterdamDay(now) {
+    return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Amsterdam", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(now));
+  }
+  function ornamentForDay(day, count) {
+    if (!count) return 0;
+    const days = Math.round((Date.parse(day + "T00:00:00Z") - Date.parse(ORNAMENT_FIRST_DAY + "T00:00:00Z")) / 86400000);
+    return (((days % count) + count) % count) + 1;
+  }
+  const ornamentUrl = (n) => "assets/christmas/ornaments/" + String(n).padStart(2, "0") + ".webp";
+  const inChristmasSeason = (now) => { const d = amsterdamDay(now); return d >= SEASON.from && d <= SEASON.to; };
+
   global.ESM = {
+    ORNAMENT_COUNT, amsterdamDay, ornamentForDay, ornamentUrl, inChristmasSeason,
     STYLES, PALETTES, STATIONS, ROTATIONS, CATEGORIES, MOTIONS, CONFIG_DEFAULTS,
     stationUrls, findStation,
     slideToken, slideInfo, thumbFor, effectiveSlides, findSlide,

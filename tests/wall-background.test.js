@@ -431,3 +431,18 @@ test("feed polls distinguish visible pages, hidden pages and unsupported visibil
     else global.document = oldDocument;
   }
 });
+
+test("Christmas ornament rotation matches Scale OS and the season window", () => {
+  require("../shared.js");
+  const esm = globalThis.ESM;
+  assert.equal(esm.ornamentForDay("2026-11-28", 7), 1);
+  assert.equal(esm.ornamentForDay("2026-12-04", 7), 7);
+  assert.equal(esm.ornamentForDay("2026-12-05", 7), 1);
+  assert.equal(esm.ornamentForDay("2026-11-27", 7), 7);
+  assert.equal(esm.ornamentUrl(3), "assets/christmas/ornaments/03.webp");
+  const files = fs.readdirSync(path.join(__dirname, "..", "assets", "christmas", "ornaments"));
+  assert.equal(files.length, esm.ORNAMENT_COUNT);
+  assert.equal(esm.inChristmasSeason(Date.parse("2026-12-24T12:00:00Z")), true);
+  assert.equal(esm.inChristmasSeason(Date.parse("2026-11-27T12:00:00Z")), false);
+  assert.equal(esm.inChristmasSeason(Date.parse("2027-01-07T12:00:00Z")), false);
+});
